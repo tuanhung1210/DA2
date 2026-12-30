@@ -1,0 +1,3 @@
+﻿kịch bản,so_luat,Jaccard so với luật gốc,% luật gốc còn lại,Spearman lift (luật chung)
+(a) bỏ giỏ > 100 sản phẩm,547,0.7847919655667145,78.47919655667145,0.9996284322655747
+(b) chỉ hóa đơn >= 2 sản phẩm,834,0.8335329341317366,99.85652797704448,0.9999355068015771

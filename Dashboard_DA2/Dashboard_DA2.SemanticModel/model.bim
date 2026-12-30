@@ -1,0 +1,1369 @@
+{
+  "name": "Dashboard_DA2",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "DimCluster",
+        "columns": [
+          {
+            "name": "Cluster",
+            "dataType": "int64",
+            "sourceColumn": "Cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "ClusterCode",
+            "dataType": "string",
+            "sourceColumn": "ClusterCode",
+            "summarizeBy": "none",
+            "sortByColumn": "Cluster"
+          },
+          {
+            "name": "ClusterShort",
+            "dataType": "string",
+            "sourceColumn": "ClusterShort",
+            "summarizeBy": "none",
+            "sortByColumn": "Cluster"
+          },
+          {
+            "name": "ClusterName",
+            "dataType": "string",
+            "sourceColumn": "ClusterName",
+            "summarizeBy": "none",
+            "sortByColumn": "Cluster"
+          },
+          {
+            "name": "ClusterLabel",
+            "dataType": "string",
+            "sourceColumn": "ClusterLabel",
+            "summarizeBy": "none",
+            "sortByColumn": "Cluster"
+          },
+          {
+            "name": "n_customers",
+            "dataType": "int64",
+            "sourceColumn": "n_customers",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "pct_customers",
+            "dataType": "double",
+            "sourceColumn": "pct_customers",
+            "summarizeBy": "sum",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "revenue",
+            "dataType": "double",
+            "sourceColumn": "revenue",
+            "summarizeBy": "sum",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "pct_revenue",
+            "dataType": "double",
+            "sourceColumn": "pct_revenue",
+            "summarizeBy": "sum",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Recency_median",
+            "dataType": "double",
+            "sourceColumn": "Recency_median",
+            "summarizeBy": "average",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Frequency_median",
+            "dataType": "double",
+            "sourceColumn": "Frequency_median",
+            "summarizeBy": "average",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Monetary_median",
+            "dataType": "double",
+            "sourceColumn": "Monetary_median",
+            "summarizeBy": "average",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "Monetary_mean",
+            "dataType": "double",
+            "sourceColumn": "Monetary_mean",
+            "summarizeBy": "average",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "pct_one_time",
+            "dataType": "double",
+            "sourceColumn": "pct_one_time",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "ReturnValue_pct",
+            "dataType": "double",
+            "sourceColumn": "ReturnValue_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "pct_UK_customers",
+            "dataType": "double",
+            "sourceColumn": "pct_UK_customers",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "pct_sales_SepNov",
+            "dataType": "double",
+            "sourceColumn": "pct_sales_SepNov",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "retained_pct_12m",
+            "dataType": "double",
+            "sourceColumn": "retained_pct_12m",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "customers_in_top_audience",
+            "dataType": "int64",
+            "sourceColumn": "customers_in_top_audience",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "pct_covered_top10",
+            "dataType": "double",
+            "sourceColumn": "pct_covered_top10",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "n_cluster_specific_cross_rules",
+            "dataType": "int64",
+            "sourceColumn": "n_cluster_specific_cross_rules",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "top3_affinity_products",
+            "dataType": "string",
+            "sourceColumn": "top3_affinity_products",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Muc_tieu_de_xuat",
+            "dataType": "string",
+            "sourceColumn": "Muc_tieu_de_xuat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Hanh_dong_de_xuat",
+            "dataType": "string",
+            "sourceColumn": "Hanh_dong_de_xuat",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "KPI_do_luong",
+            "dataType": "string",
+            "sourceColumn": "KPI_do_luong",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StrategySummary",
+            "dataType": "string",
+            "sourceColumn": "StrategySummary",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCluster-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\DimCluster.csv\"), [Delimiter=\",\", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"Cluster\", Int64.Type}, {\"ClusterCode\", type text}, {\"ClusterShort\", type text}, {\"ClusterName\", type text}, {\"ClusterLabel\", type text}, {\"n_customers\", Int64.Type}, {\"pct_customers\", type number}, {\"revenue\", type number}, {\"pct_revenue\", type number}, {\"Recency_median\", type number}, {\"Frequency_median\", type number}, {\"Monetary_median\", type number}, {\"Monetary_mean\", type number}, {\"pct_one_time\", type number}, {\"ReturnValue_pct\", type number}, {\"pct_UK_customers\", type number}, {\"pct_sales_SepNov\", type number}, {\"retained_pct_12m\", type number}, {\"customers_in_top_audience\", Int64.Type}, {\"pct_covered_top10\", type number}, {\"n_cluster_specific_cross_rules\", Int64.Type}, {\"top3_affinity_products\", type text}, {\"Muc_tieu_de_xuat\", type text}, {\"Hanh_dong_de_xuat\", type text}, {\"KPI_do_luong\", type text}, {\"StrategySummary\", type text}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimRegion",
+        "columns": [
+          {
+            "name": "RegionGroup",
+            "dataType": "string",
+            "sourceColumn": "RegionGroup",
+            "summarizeBy": "none",
+            "sortByColumn": "RegionOrder"
+          },
+          {
+            "name": "RegionOrder",
+            "dataType": "int64",
+            "sourceColumn": "RegionOrder",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimRegion-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\DimRegion.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"RegionGroup\", type text}, {\"RegionOrder\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimTop1Pct",
+        "columns": [
+          {
+            "name": "Top1PctGroup",
+            "dataType": "string",
+            "sourceColumn": "Top1PctGroup",
+            "summarizeBy": "none",
+            "sortByColumn": "Top1PctOrder"
+          },
+          {
+            "name": "Top1PctOrder",
+            "dataType": "int64",
+            "sourceColumn": "Top1PctOrder",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimTop1Pct-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\DimTop1Pct.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"Top1PctGroup\", type text}, {\"Top1PctOrder\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cluster",
+            "dataType": "int64",
+            "sourceColumn": "Cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "RegionGroup",
+            "dataType": "string",
+            "sourceColumn": "RegionGroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Top1PctGroup",
+            "dataType": "string",
+            "sourceColumn": "Top1PctGroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RepeatGroup",
+            "dataType": "string",
+            "sourceColumn": "RepeatGroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recency",
+            "dataType": "int64",
+            "sourceColumn": "Recency",
+            "summarizeBy": "none",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Frequency",
+            "dataType": "int64",
+            "sourceColumn": "Frequency",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Monetary",
+            "dataType": "double",
+            "sourceColumn": "Monetary",
+            "summarizeBy": "sum",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "TotalQuantity",
+            "dataType": "int64",
+            "sourceColumn": "TotalQuantity",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "UniqueProducts",
+            "dataType": "int64",
+            "sourceColumn": "UniqueProducts",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "AvgBasketValue",
+            "dataType": "double",
+            "sourceColumn": "AvgBasketValue",
+            "summarizeBy": "average",
+            "formatString": "£#,##0.0"
+          },
+          {
+            "name": "ReturnValue",
+            "dataType": "double",
+            "sourceColumn": "ReturnValue",
+            "summarizeBy": "sum",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "NetMonetary",
+            "dataType": "double",
+            "sourceColumn": "NetMonetary",
+            "summarizeBy": "sum",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "ReturnRate",
+            "dataType": "double",
+            "sourceColumn": "ReturnRate",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Tenure",
+            "dataType": "int64",
+            "sourceColumn": "Tenure",
+            "summarizeBy": "average",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "ItemsPerInvoice",
+            "dataType": "double",
+            "sourceColumn": "ItemsPerInvoice",
+            "summarizeBy": "average",
+            "formatString": "#,##0.0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\DimCustomer.csv\"), [Delimiter=\",\", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"CustomerID\", type text}, {\"Cluster\", Int64.Type}, {\"RegionGroup\", type text}, {\"Country\", type text}, {\"Top1PctGroup\", type text}, {\"RepeatGroup\", type text}, {\"Recency\", Int64.Type}, {\"Frequency\", Int64.Type}, {\"Monetary\", type number}, {\"TotalQuantity\", Int64.Type}, {\"UniqueProducts\", Int64.Type}, {\"AvgBasketValue\", type number}, {\"ReturnValue\", type number}, {\"NetMonetary\", type number}, {\"ReturnRate\", type number}, {\"Tenure\", Int64.Type}, {\"ItemsPerInvoice\", type number}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactSalesMonthly",
+        "columns": [
+          {
+            "name": "YearMonth",
+            "dataType": "string",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "MonthNum",
+            "dataType": "int64",
+            "sourceColumn": "MonthNum",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNum"
+          },
+          {
+            "name": "Cluster",
+            "dataType": "int64",
+            "sourceColumn": "Cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "RegionGroup",
+            "dataType": "string",
+            "sourceColumn": "RegionGroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Top1PctGroup",
+            "dataType": "string",
+            "sourceColumn": "Top1PctGroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Revenue",
+            "dataType": "double",
+            "sourceColumn": "Revenue",
+            "summarizeBy": "sum",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "Invoices",
+            "dataType": "int64",
+            "sourceColumn": "Invoices",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "LineCount",
+            "dataType": "int64",
+            "sourceColumn": "LineCount",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSalesMonthly-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\FactSalesMonthly.csv\"), [Delimiter=\",\", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"YearMonth\", type text}, {\"Year\", Int64.Type}, {\"MonthNum\", Int64.Type}, {\"MonthName\", type text}, {\"Cluster\", Int64.Type}, {\"RegionGroup\", type text}, {\"Top1PctGroup\", type text}, {\"Revenue\", type number}, {\"Invoices\", Int64.Type}, {\"LineCount\", Int64.Type}, {\"Quantity\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactProductAffinity",
+        "columns": [
+          {
+            "name": "Cluster",
+            "dataType": "int64",
+            "sourceColumn": "Cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "AffinityRank",
+            "dataType": "int64",
+            "sourceColumn": "AffinityRank",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "StockCode",
+            "dataType": "string",
+            "sourceColumn": "StockCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProductLabel",
+            "dataType": "string",
+            "sourceColumn": "ProductLabel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cust_in_cluster",
+            "dataType": "int64",
+            "sourceColumn": "cust_in_cluster",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "pct_in_cluster",
+            "dataType": "double",
+            "sourceColumn": "pct_in_cluster",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "pct_overall",
+            "dataType": "double",
+            "sourceColumn": "pct_overall",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "lift",
+            "dataType": "double",
+            "sourceColumn": "lift",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactProductAffinity-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\FactProductAffinity.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"Cluster\", Int64.Type}, {\"AffinityRank\", Int64.Type}, {\"StockCode\", type text}, {\"Description\", type text}, {\"ProductLabel\", type text}, {\"cust_in_cluster\", Int64.Type}, {\"pct_in_cluster\", type number}, {\"pct_overall\", type number}, {\"lift\", type number}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactBacktest",
+        "columns": [
+          {
+            "name": "RankingMethod",
+            "dataType": "string",
+            "sourceColumn": "RankingMethod",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MethodOrder",
+            "dataType": "int64",
+            "sourceColumn": "MethodOrder",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "MethodCode",
+            "dataType": "string",
+            "sourceColumn": "MethodCode",
+            "summarizeBy": "none",
+            "sortByColumn": "MethodOrder"
+          },
+          {
+            "name": "MethodName",
+            "dataType": "string",
+            "sourceColumn": "MethodName",
+            "summarizeBy": "none",
+            "sortByColumn": "MethodOrder"
+          },
+          {
+            "name": "Hit3",
+            "dataType": "double",
+            "sourceColumn": "Hit3",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Hit5",
+            "dataType": "double",
+            "sourceColumn": "Hit5",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Hit10",
+            "dataType": "double",
+            "sourceColumn": "Hit10",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Precision5",
+            "dataType": "double",
+            "sourceColumn": "Precision5",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Hit5_CI_Low",
+            "dataType": "double",
+            "sourceColumn": "Hit5_CI_Low",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Hit5_CI_High",
+            "dataType": "double",
+            "sourceColumn": "Hit5_CI_High",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Diff_vs_R2_pp",
+            "dataType": "double",
+            "sourceColumn": "Diff_vs_R2_pp",
+            "summarizeBy": "average",
+            "formatString": "+0.0;-0.0;0.0"
+          },
+          {
+            "name": "Diff_vs_R0_pp",
+            "dataType": "double",
+            "sourceColumn": "Diff_vs_R0_pp",
+            "summarizeBy": "average",
+            "formatString": "+0.0;-0.0;0.0"
+          },
+          {
+            "name": "RuleCoverage",
+            "dataType": "double",
+            "sourceColumn": "RuleCoverage",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactBacktest-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\FactBacktest.csv\"), [Delimiter=\",\", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"RankingMethod\", type text}, {\"MethodOrder\", Int64.Type}, {\"MethodCode\", type text}, {\"MethodName\", type text}, {\"Hit3\", type number}, {\"Hit5\", type number}, {\"Hit10\", type number}, {\"Precision5\", type number}, {\"Hit5_CI_Low\", type number}, {\"Hit5_CI_High\", type number}, {\"Diff_vs_R2_pp\", type number}, {\"Diff_vs_R0_pp\", type number}, {\"RuleCoverage\", type number}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactBacktestByCluster",
+        "columns": [
+          {
+            "name": "Cluster",
+            "dataType": "int64",
+            "sourceColumn": "Cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "MethodOrder",
+            "dataType": "int64",
+            "sourceColumn": "MethodOrder",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "MethodCode",
+            "dataType": "string",
+            "sourceColumn": "MethodCode",
+            "summarizeBy": "none",
+            "sortByColumn": "MethodOrder"
+          },
+          {
+            "name": "Hit5",
+            "dataType": "double",
+            "sourceColumn": "Hit5",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactBacktestByCluster-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\FactBacktestByCluster.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"Cluster\", Int64.Type}, {\"MethodOrder\", Int64.Type}, {\"MethodCode\", type text}, {\"Hit5\", type number}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactCrossSellPriority",
+        "columns": [
+          {
+            "name": "RuleID",
+            "dataType": "int64",
+            "sourceColumn": "RuleID",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Cluster",
+            "dataType": "int64",
+            "sourceColumn": "Cluster",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "PriorityRank",
+            "dataType": "int64",
+            "sourceColumn": "PriorityRank",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "RuleText",
+            "dataType": "string",
+            "sourceColumn": "RuleText",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Antecedent",
+            "dataType": "string",
+            "sourceColumn": "Antecedent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Consequent",
+            "dataType": "string",
+            "sourceColumn": "Consequent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_AB",
+            "dataType": "int64",
+            "sourceColumn": "n_AB",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Confidence",
+            "dataType": "double",
+            "sourceColumn": "Confidence",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Lift",
+            "dataType": "double",
+            "sourceColumn": "Lift",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "AudienceCustomers",
+            "dataType": "int64",
+            "sourceColumn": "AudienceCustomers",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "AudiencePct",
+            "dataType": "double",
+            "sourceColumn": "AudiencePct",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "ClusterAffinity",
+            "dataType": "double",
+            "sourceColumn": "ClusterAffinity",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "MedianPrice",
+            "dataType": "double",
+            "sourceColumn": "MedianPrice",
+            "summarizeBy": "average",
+            "formatString": "£#,##0.00"
+          },
+          {
+            "name": "OpportunityIndex",
+            "dataType": "double",
+            "sourceColumn": "OpportunityIndex",
+            "summarizeBy": "sum",
+            "formatString": "#,##0.0"
+          },
+          {
+            "name": "ValueIndex",
+            "dataType": "double",
+            "sourceColumn": "ValueIndex",
+            "summarizeBy": "sum",
+            "formatString": "£#,##0.0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactCrossSellPriority-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\FactCrossSellPriority.csv\"), [Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"RuleID\", Int64.Type}, {\"Cluster\", Int64.Type}, {\"PriorityRank\", Int64.Type}, {\"RuleText\", type text}, {\"Antecedent\", type text}, {\"Consequent\", type text}, {\"n_AB\", Int64.Type}, {\"Confidence\", type number}, {\"Lift\", type number}, {\"AudienceCustomers\", Int64.Type}, {\"AudiencePct\", type number}, {\"ClusterAffinity\", type number}, {\"MedianPrice\", type number}, {\"OpportunityIndex\", type number}, {\"ValueIndex\", type number}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactRecommendations",
+        "columns": [
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rank",
+            "dataType": "int64",
+            "sourceColumn": "Rank",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "StockCode",
+            "dataType": "string",
+            "sourceColumn": "StockCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Score",
+            "dataType": "double",
+            "sourceColumn": "Score",
+            "summarizeBy": "average",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Relation",
+            "dataType": "string",
+            "sourceColumn": "Relation",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactRecommendations-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\FactRecommendations.csv\"), [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"CustomerID\", type text}, {\"Rank\", Int64.Type}, {\"StockCode\", type text}, {\"Description\", type text}, {\"Score\", type number}, {\"Relation\", type text}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactRulesSimulator",
+        "columns": [
+          {
+            "name": "RuleID",
+            "dataType": "int64",
+            "sourceColumn": "RuleID",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "A_code_1",
+            "dataType": "string",
+            "sourceColumn": "A_code_1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "A_code_2",
+            "dataType": "string",
+            "sourceColumn": "A_code_2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "B_code",
+            "dataType": "string",
+            "sourceColumn": "B_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Antecedent",
+            "dataType": "string",
+            "sourceColumn": "Antecedent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Consequent",
+            "dataType": "string",
+            "sourceColumn": "Consequent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Relation",
+            "dataType": "string",
+            "sourceColumn": "Relation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_AB",
+            "dataType": "int64",
+            "sourceColumn": "n_AB",
+            "summarizeBy": "sum",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Support",
+            "dataType": "double",
+            "sourceColumn": "Support",
+            "summarizeBy": "average",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Confidence",
+            "dataType": "double",
+            "sourceColumn": "Confidence",
+            "summarizeBy": "average",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Lift",
+            "dataType": "double",
+            "sourceColumn": "Lift",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Lift_LCB",
+            "dataType": "double",
+            "sourceColumn": "Lift_LCB",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactRulesSimulator-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\FactRulesSimulator.csv\"), [Delimiter=\",\", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"RuleID\", Int64.Type}, {\"A_code_1\", type text}, {\"A_code_2\", type text}, {\"B_code\", type text}, {\"Antecedent\", type text}, {\"Consequent\", type text}, {\"Relation\", type text}, {\"n_AB\", Int64.Type}, {\"Support\", type number}, {\"Confidence\", type number}, {\"Lift\", type number}, {\"Lift_LCB\", type number}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCartItems",
+        "columns": [
+          {
+            "name": "StockCode",
+            "dataType": "string",
+            "sourceColumn": "StockCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProductLabel",
+            "dataType": "string",
+            "sourceColumn": "ProductLabel",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCartItems-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"D:\\\\DA2\\\\Data\\\\pbi\\\\DimCartItems.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"StockCode\", type text}, {\"Description\", type text}, {\"ProductLabel\", type text}}, \"en-US\")",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "Placeholder",
+            "dataType": "string",
+            "sourceColumn": "Placeholder",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Tong_Doanh_Thu",
+            "expression": "SUM(FactSalesMonthly[Revenue])",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "Tong_Hoa_Don",
+            "expression": "SUM(FactSalesMonthly[Invoices])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "So_Khach_Hang",
+            "expression": "COUNTROWS(DimCustomer)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Gia_Tri_Gio_TB",
+            "expression": "DIVIDE([Tong_Doanh_Thu], [Tong_Hoa_Don])",
+            "formatString": "£#,##0.0"
+          },
+          {
+            "name": "Ty_Le_Hang_Tra",
+            "expression": "DIVIDE(SUM(DimCustomer[ReturnValue]), SUM(DimCustomer[Monetary]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Ty_Trong_Khach",
+            "expression": "DIVIDE([So_Khach_Hang], CALCULATE(COUNTROWS(DimCustomer), ALL(DimCluster)))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Ty_Trong_Doanh_Thu",
+            "expression": "DIVIDE([Tong_Doanh_Thu], CALCULATE([Tong_Doanh_Thu], ALL(DimCluster)))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Ty_Le_Mua_Lai_12T",
+            "expression": "AVERAGE(DimCluster[retained_pct_12m])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Tong_Monetary_KH",
+            "expression": "SUM(DimCustomer[Monetary])",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "Tan_Suat_KH",
+            "expression": "SUM(DimCustomer[Frequency])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Tong_ReturnValue_KH",
+            "expression": "SUM(DimCustomer[ReturnValue])",
+            "formatString": "£#,##0"
+          },
+          {
+            "name": "Ty_Le_Tra_KH",
+            "expression": "AVERAGE(DimCustomer[ReturnRate])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "So_Luat_Toan_Cuc",
+            "expression": "697",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "So_Luat_Ban_Cheo",
+            "expression": "47",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Hit5_Backtest",
+            "expression": "AVERAGE(FactBacktest[Hit5])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Hit5_By_Cluster",
+            "expression": "AVERAGE(FactBacktestByCluster[Hit5])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Hit5_R2",
+            "expression": "CALCULATE(AVERAGE(FactBacktest[Hit5]), FactBacktest[MethodCode] = \"R2\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Chenh_R2_vs_R0",
+            "expression": "CALCULATE(AVERAGE(FactBacktest[Diff_vs_R0_pp]), FactBacktest[MethodCode] = \"R2\")",
+            "formatString": "+0.0;-0.0;0.0"
+          },
+          {
+            "name": "Khach_Phu_Top10",
+            "expression": "SUM(DimCluster[customers_in_top_audience])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Do_Phu_Top10",
+            "expression": "DIVIDE(SUM(DimCluster[customers_in_top_audience]), SUM(DimCluster[n_customers]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Lift_Ai_Luc",
+            "expression": "AVERAGE(FactProductAffinity[lift])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Chi_So_Co_Hoi",
+            "expression": "SUM(FactCrossSellPriority[OpportunityIndex])",
+            "formatString": "#,##0.0"
+          },
+          {
+            "name": "Khach_Muc_Tieu_Luat",
+            "expression": "SUM(FactCrossSellPriority[AudienceCustomers])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Confidence_Luat",
+            "expression": "AVERAGE(FactCrossSellPriority[Confidence])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Lift_Luat",
+            "expression": "AVERAGE(FactCrossSellPriority[Lift])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Ai_Luc_Cum_Luat",
+            "expression": "AVERAGE(FactCrossSellPriority[ClusterAffinity])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "So_Goi_Y",
+            "expression": "COUNTROWS(FactRecommendations)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "So_Khach_Duoc_Goi_Y",
+            "expression": "DISTINCTCOUNT(FactRecommendations[CustomerID])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "So_Khach_Goi_Y_Khac_Loai",
+            "expression": "CALCULATE(DISTINCTCOUNT(FactRecommendations[CustomerID]), FactRecommendations[Relation] = \"Khác loại (Bán chéo)\")",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ty_Le_Goi_Y_Khac_Loai",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(FactRecommendations), FactRecommendations[Relation] = \"Khác loại (Bán chéo)\"), [So_Goi_Y])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Diem_Goi_Y",
+            "expression": "AVERAGE(FactRecommendations[Score])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Rule_Triggered",
+            "expression": "VAR CartItems = VALUES(DimCartItems[StockCode])\nVAR HasSel = ISFILTERED(DimCartItems)\nRETURN\nIF(\n    NOT HasSel,\n    0,\n    IF(\n        COUNTROWS(\n            FILTER(\n                FactRulesSimulator,\n                FactRulesSimulator[A_code_1] IN CartItems\n                && (FactRulesSimulator[A_code_2] = \"\" || ISBLANK(FactRulesSimulator[A_code_2]) || FactRulesSimulator[A_code_2] IN CartItems)\n                && NOT (FactRulesSimulator[B_code] IN CartItems)\n            )\n        ) > 0,\n        1,\n        0\n    )\n)",
+            "formatString": "0"
+          },
+          {
+            "name": "So_Luat_Kich_Hoat",
+            "expression": "VAR CartItems = VALUES(DimCartItems[StockCode])\nVAR HasSel = ISFILTERED(DimCartItems)\nRETURN\nIF(\n    NOT HasSel,\n    0,\n    COUNTROWS(\n        FILTER(\n            FactRulesSimulator,\n            FactRulesSimulator[A_code_1] IN CartItems\n            && (FactRulesSimulator[A_code_2] = \"\" || ISBLANK(FactRulesSimulator[A_code_2]) || FactRulesSimulator[A_code_2] IN CartItems)\n            && NOT (FactRulesSimulator[B_code] IN CartItems)\n        )\n    )\n)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Sim_Confidence",
+            "expression": "AVERAGE(FactRulesSimulator[Confidence])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Sim_Lift",
+            "expression": "AVERAGE(FactRulesSimulator[Lift])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Sim_nAB",
+            "expression": "SUM(FactRulesSimulator[n_AB])",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures-Partition",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromRows({}, {\"Placeholder\"}),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(Source, {{\"Placeholder\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "07cb11bc-7014-5032-ac21-0ca552264408",
+        "fromTable": "FactSalesMonthly",
+        "fromColumn": "Cluster",
+        "toTable": "DimCluster",
+        "toColumn": "Cluster"
+      },
+      {
+        "name": "bdfdbdf9-2733-5f74-b62e-0c1bf89ee9bc",
+        "fromTable": "FactSalesMonthly",
+        "fromColumn": "RegionGroup",
+        "toTable": "DimRegion",
+        "toColumn": "RegionGroup"
+      },
+      {
+        "name": "e3d0b0f5-8934-56d1-9c8d-88ed7ff4a059",
+        "fromTable": "FactSalesMonthly",
+        "fromColumn": "Top1PctGroup",
+        "toTable": "DimTop1Pct",
+        "toColumn": "Top1PctGroup"
+      },
+      {
+        "name": "55e8d8b7-1843-56ee-8b8a-afb56c24d0db",
+        "fromTable": "DimCustomer",
+        "fromColumn": "Cluster",
+        "toTable": "DimCluster",
+        "toColumn": "Cluster"
+      },
+      {
+        "name": "e1c64cbd-7c3c-5d33-a033-d121572c76aa",
+        "fromTable": "DimCustomer",
+        "fromColumn": "RegionGroup",
+        "toTable": "DimRegion",
+        "toColumn": "RegionGroup"
+      },
+      {
+        "name": "9e08054e-afaa-5aca-8c85-246389c49664",
+        "fromTable": "DimCustomer",
+        "fromColumn": "Top1PctGroup",
+        "toTable": "DimTop1Pct",
+        "toColumn": "Top1PctGroup"
+      },
+      {
+        "name": "c6ed6b9d-9ee2-5655-9441-b8d3be236c07",
+        "fromTable": "FactRecommendations",
+        "fromColumn": "CustomerID",
+        "toTable": "DimCustomer",
+        "toColumn": "CustomerID"
+      },
+      {
+        "name": "3fd58a27-3e75-53d8-ba71-eb1f8e72492f",
+        "fromTable": "FactProductAffinity",
+        "fromColumn": "Cluster",
+        "toTable": "DimCluster",
+        "toColumn": "Cluster"
+      },
+      {
+        "name": "ba642952-4733-5cea-b31c-ce6eb348dc1d",
+        "fromTable": "FactBacktestByCluster",
+        "fromColumn": "Cluster",
+        "toTable": "DimCluster",
+        "toColumn": "Cluster"
+      },
+      {
+        "name": "bc212736-0043-51fe-97b8-8e0ebceedad4",
+        "fromTable": "FactCrossSellPriority",
+        "fromColumn": "Cluster",
+        "toTable": "DimCluster",
+        "toColumn": "Cluster"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DimCluster\", \"DimRegion\", \"DimTop1Pct\", \"DimCustomer\", \"FactSalesMonthly\", \"FactProductAffinity\", \"FactBacktest\", \"FactBacktestByCluster\", \"FactCrossSellPriority\", \"FactRecommendations\", \"FactRulesSimulator\", \"DimCartItems\", \"_Measures\"]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Power BI Desktop local cache and user settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Office & OS temporary files
+~$*.docx
+~$*.xlsx
+Thumbs.db
+.DS_Store

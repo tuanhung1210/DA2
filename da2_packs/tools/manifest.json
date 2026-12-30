@@ -1,0 +1,270 @@
+{
+ "files": {
+  "df_clean.csv": {
+   "shape": [
+    776325,
+    9
+   ]
+  },
+  "df_mba.csv": {
+   "shape": [
+    765827,
+    2
+   ]
+  },
+  "df_cluster_labels.csv": {
+   "shape": [
+    5849,
+    4
+   ]
+  },
+  "product_lookup.csv": {
+   "shape": [
+    4618,
+    3
+   ]
+  },
+  "cluster_profile.csv": {
+   "shape": [
+    4,
+    20
+   ]
+  },
+  "cluster_predictive_validity.csv": {
+   "shape": [
+    4,
+    10
+   ]
+  },
+  "cluster_product_affinity.csv": {
+   "shape": [
+    6390,
+    8
+   ]
+  },
+  "mba_rules_by_cluster.csv": {
+   "shape": [
+    2021,
+    25
+   ]
+  },
+  "mba_rules_global.csv": {
+   "shape": [
+    697,
+    15
+   ]
+  },
+  "df_mba_all.csv": {
+   "shape": [
+    991854,
+    2
+   ]
+  },
+  "df_clustering.csv": {
+   "shape": [
+    5849,
+    10
+   ]
+  },
+  "cleaning_log.csv": {
+   "shape": [
+    11,
+    3
+   ]
+  },
+  "removed_price_errors.csv": {
+   "shape": [
+    2,
+    11
+   ]
+  },
+  "removed_reversed_invoices.csv": {
+   "shape": [
+    130,
+    5
+   ]
+  },
+  "online_retail_II.xlsx": {
+   "min_mb": 40
+  },
+  "20237440_Bao_cao_tien_do_DA2.docx": {
+   "min_mb": 1
+  }
+ },
+ "tasks": {
+  "A1": {
+   "title": "Chạy 05 lần đầu: xuất cặp cần rà soát + độ nhạy df_mba_all",
+   "deps": [],
+   "needs": [
+    "df_clean.csv",
+    "df_mba.csv",
+    "df_mba_all.csv",
+    "df_cluster_labels.csv",
+    "product_lookup.csv",
+    "05_MBA_v2.ipynb"
+   ]
+  },
+  "A2": {
+   "title": "Kiểm tra độ bền ở mốc cắt phụ (04)",
+   "deps": [],
+   "needs": [
+    "df_clean.csv",
+    "df_mba.csv",
+    "df_clustering.csv",
+    "04_Phan_cum_khach_hang_v2.ipynb"
+   ]
+  },
+  "A3": {
+   "title": "Viết lại Chương 3 theo số liệu mới",
+   "deps": [],
+   "needs": [
+    "20237440_Bao_cao_tien_do_DA2.docx",
+    "NhanXet_BCTienDo2_DA2_20237440.docx",
+    "cleaning_log.csv",
+    "removed_price_errors.csv",
+    "removed_reversed_invoices.csv",
+    "df_clustering.csv"
+   ]
+  },
+  "A4": {
+   "title": "Bổ sung Chương 2 và tài liệu tham khảo",
+   "deps": [],
+   "needs": [
+    "20237440_Bao_cao_tien_do_DA2.docx",
+    "NhanXet_BCTienDo2_DA2_20237440.docx"
+   ]
+  },
+  "A5": {
+   "title": "Tách lại Chương 4 (phương pháp) và Chương 5 (kết quả)",
+   "deps": [],
+   "needs": [
+    "20237440_Bao_cao_tien_do_DA2.docx",
+    "NhanXet_BCTienDo2_DA2_20237440.docx"
+   ]
+  },
+  "B1": {
+   "title": "Gợi ý nhãn cho các cặp sản phẩm khác dòng",
+   "deps": [
+    "A1"
+   ],
+   "needs": [
+    "family_override_TEMPLATE.csv",
+    "product_lookup.csv"
+   ],
+   "optional": [
+    "family_override_TEMPLATE_snapshot.csv"
+   ]
+  },
+  "C0": {
+   "title": "Chạy lại 05 với bảng ghi đè đã duyệt",
+   "deps": [
+    "B1"
+   ],
+   "needs": [
+    "df_clean.csv",
+    "df_mba.csv",
+    "df_mba_all.csv",
+    "df_cluster_labels.csv",
+    "product_lookup.csv",
+    "family_override.csv",
+    "05_MBA_v2.ipynb"
+   ]
+  },
+  "C1": {
+   "title": "Chạy 06 mốc chính (backtest R0–R6, gợi ý theo khách)",
+   "deps": [
+    "C0"
+   ],
+   "needs": [
+    "df_clean.csv",
+    "df_mba.csv",
+    "df_cluster_labels.csv",
+    "product_lookup.csv",
+    "cluster_profile.csv",
+    "cluster_predictive_validity.csv",
+    "cluster_product_affinity.csv",
+    "mba_rules_by_cluster.csv",
+    "mba_rules_global.csv",
+    "family_override.csv",
+    "06_Ket_hop_MBA_Phan_cum_v2.ipynb"
+   ]
+  },
+  "C2": {
+   "title": "Chạy 06 mốc phụ 2010-06-01",
+   "deps": [
+    "C0"
+   ],
+   "needs": [
+    "df_clean.csv",
+    "df_mba.csv",
+    "df_cluster_labels.csv",
+    "product_lookup.csv",
+    "cluster_profile.csv",
+    "cluster_predictive_validity.csv",
+    "cluster_product_affinity.csv",
+    "mba_rules_by_cluster.csv",
+    "mba_rules_global.csv",
+    "family_override.csv",
+    "06_Ket_hop_MBA_Phan_cum_v2.ipynb"
+   ]
+  },
+  "D1": {
+   "title": "Điền số vào Chương 5 + sửa trang 74/76 + so sánh hai mốc",
+   "deps": [
+    "A2",
+    "A5",
+    "C0",
+    "C1",
+    "C2"
+   ],
+   "needs": [
+    "Bao_cao_v2_khung.docx",
+    "backtest_results.csv",
+    "backtest_results_alt.csv",
+    "alt_cut_validity.csv"
+   ]
+  },
+  "D2": {
+   "title": "Viết mục 5.5 và Chương 6 (đề xuất bán chéo)",
+   "deps": [
+    "A5",
+    "C0",
+    "C1"
+   ],
+   "needs": [
+    "Bao_cao_v2_khung.docx",
+    "family_override.csv",
+    "cross_sell_candidates.csv",
+    "cross_sell_priority.csv",
+    "customer_recommendations.csv",
+    "product_lookup.csv"
+   ]
+  },
+  "D3": {
+   "title": "Viết Chương 7, Tóm tắt, Lời cảm ơn, Phụ lục, câu hỏi bảo vệ",
+   "deps": [
+    "D1",
+    "D2"
+   ],
+   "needs": [
+    "Bao_cao_v2_khung.docx",
+    "NhanXet_BCTienDo2_DA2_20237440.docx"
+   ]
+  },
+  "E1": {
+   "title": "Ghép các phần, định dạng, chính tả, đối chiếu số liệu",
+   "deps": [
+    "A3",
+    "A4",
+    "A5",
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "needs": [
+    "Bao_cao_v2_khung.docx",
+    "NhanXet_BCTienDo2_DA2_20237440.docx"
+   ]
+  }
+ }
+}

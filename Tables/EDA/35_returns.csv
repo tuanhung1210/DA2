@@ -1,0 +1,7 @@
+﻿,value
+Tổng ReturnValue,452713.68
+ReturnValue / Monetary toàn bộ (%),2.6997526553847213
+Khách có ReturnValue > 0 (%),41.30620618909215
+Khách có NetMonetary <= 0,17.0
+Khách có ReturnRate > 20%,127.0
+"Spearman(Monetary, NetMonetary)",0.9980637675474251

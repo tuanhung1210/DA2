@@ -1,0 +1,12 @@
+﻿,value
+Số luật mỏ được ở giai đoạn 1,811.0
+Số luật đủ dữ liệu để đánh giá ở giai đoạn 2 (n_A2 >= 30),811.0
+% luật có lift2 > 1,100.0
+% luật có lift2 >= 2,100.0
+% luật có lift2_lcb > 1,100.0
+Trung vị confidence GĐ1,0.42091503267973857
+Trung vị confidence GĐ2,0.40611961057023643
+"Spearman(lift GĐ1, lift GĐ2)",0.9073084455473464
+Trung vị lift GĐ1,10.559305414979757
+Trung vị lift GĐ2,10.639539505870841
+% luật chéo dòng có lift2 > 1,100.0

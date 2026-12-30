@@ -1,0 +1,8 @@
+﻿,value
+duplicate_rows,0
+quantity_le_0,0
+price_le_0,0
+sales_le_0,0
+invoice_starts_with_C,0
+invoice_with_>1_customer,0
+sales_mismatch_qty_x_price,0

@@ -1,0 +1,5 @@
+﻿Cluster,ClusterName,so_hoa_don,min_support_ap_dung,so_hoa_don_toi_thieu,so_itemset,so_luat,cung_dong,cheo_dong,lift_lcb>1
+1,Trung thành giá trị cao (Champions/Loyal),22053,0.01,221,1085,1189,1082,107,1189
+2,Có nguy cơ rời bỏ (At-risk),7990,0.01,80,812,430,367,63,430
+3,"Đang hoạt động, giá trị trung bình-thấp (Active)",3624,0.01,37,816,294,260,34,294
+4,"Ngủ đông/mua ít (Lost, chủ yếu mua một lần)",2912,0.010302197802197802,30,519,108,87,21,108

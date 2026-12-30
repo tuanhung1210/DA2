@@ -1,0 +1,388 @@
+STATUS: DONE | TASK: D1 | FILES: Ch5_fragment.docx; HANDOFF_D1.md
+
+## Đã làm (≤ 8 dòng)
+- Ch5 (5.1–5.4) cập nhật bảng, đoạn, Hình 5-9…5-15; thêm 5.4.6 và Bảng 5-30; chú thích Hàng trả/Monetary; hạn chế chọn k; bỏ "xu hướng rất mạnh".
+- Trang 74: ba trong năm luật C4 không có trong luật toàn cục [ĐÃ CHẠY] (mba_rules_by_cluster.csv). Trang 76 và kết luận R1/R0, R5/R2 viết lại.
+- Mục 5.5 để nguyên dàn ý (D2). Số 5.1 giữ nguyên (không có đầu ra notebook 04 mới; A2 chạy lại mốc chính khớp Bảng 5-8).
+
+## Nguồn số [TỪ FILE]
+- C0/Tables/MBA: 02 → B5-14; 03 → B5-13; 06 → B5-18; 05, 08_sensitivity → 5.2.3. C0/Data: mba_rules_global.csv → 5.2, B5-15; mba_rules_by_cluster.csv → B5-19, đoạn B5-22.
+- C1/Tables/CrossSell: 01_backtest_confidence/_by_cluster/_lift.csv → B5-23/24/25. C1/Data: strategy_by_cluster.csv → B5-26; cross_sell_priority.csv → B5-27; customer_recommendations.csv → B5-28.
+- B5-30: A2 (alt_cut_*, HANDOFF_A2), C1, C2 (01_backtest_confidence_alt.csv). 44 cặp ghi đè, 114 cặp chưa duyệt: HANDOFF_C1; 192 cặp: HANDOFF_C2.
+
+## Số đã đổi: số cũ → số mới → mục/bảng
+### Bảng
+- Bảng 5-13 | 0,5% / Cùng loại: 3.905 → 3.947
+- Bảng 5-13 | 0,5% / Khác loại: 1.101 → 1.059
+- Bảng 5-13 | 0,5% / Cùng loại: 3.062 → 3.090
+- Bảng 5-13 | 0,5% / Khác loại: 540 → 512
+- Bảng 5-13 | 0,5% / Cùng loại: 2.346 → 2.369
+- Bảng 5-13 | 0,5% / Khác loại: 239 → 216
+- Bảng 5-13 | 0,75% / Cùng loại: 1.457 → 1.475
+- Bảng 5-13 | 0,75% / Khác loại: 251 → 233
+- Bảng 5-13 | 0,75% / Cùng loại: 1.275 → 1.291
+- Bảng 5-13 | 0,75% / Khác loại: 143 → 127
+- Bảng 5-13 | 0,75% / Cùng loại: 991 → 1.002
+- Bảng 5-13 | 0,75% / Khác loại: 69 → 58
+- Bảng 5-13 | 1% / Cùng loại: 691 → 707
+- Bảng 5-13 | 1% / Khác loại: 93 → 77
+- Bảng 5-13 | 1% / Cùng loại: 635 → 650
+- Bảng 5-13 | 1% / Khác loại: 62 → 47
+- Bảng 5-13 | 1% / Cùng loại: 489 → 499
+- Bảng 5-13 | 1% / Khác loại: 36 → 26
+- Bảng 5-13 | 1,5% / Cùng loại: 136 → 140
+- Bảng 5-13 | 1,5% / Khác loại: 18 → 14
+- Bảng 5-13 | 1,5% / Cùng loại: 135 → 139
+- Bảng 5-13 | 1,5% / Khác loại: 12 → 8
+- Bảng 5-13 | 1,5% / Cùng loại: 122 → 126
+- Bảng 5-13 | 1,5% / Khác loại: 12 → 8
+- Bảng 5-14 | 5% / Apriori (giây): 0,078 → 0,012
+- Bảng 5-14 | 5% / FP-Growth (giây): 0,402 → 0,065
+- Bảng 5-14 | 3% / Apriori (giây): 4,734 → 0,362
+- Bảng 5-14 | 3% / FP-Growth (giây): 1,300 → 0,351
+- Bảng 5-14 | 3% / Apriori (giây): 1,917 → 0,337
+- Bảng 5-14 | 3% / FP-Growth (giây): 3,207 → 0,387
+- Bảng 5-14 | 2% / Kết quả so sánh: Apriori hết bộ nhớ → Giống nhau
+- Bảng 5-14 | 2% / Apriori (giây): – → 2,307
+- Bảng 5-14 | 2% / FP-Growth (giây): 2,817 → 0,856
+- Bảng 5-15 | 22698 PINK REGENCY TEACUP AND SAUCER… +  / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22617 BAKING SET SPACEBOY DESIGN → 22698 PINK REGENCY TEACUP AND SAUCER… + 22699 ROSES REGENCY TEACUP AND SAUCE… → 22423 REGENCY CAKESTAND 3 TIER
+- Bảng 5-15 | 22698 PINK REGENCY TEACUP AND SAUCER… +  / n_AB: 544 → 373
+- Bảng 5-15 | 22698 PINK REGENCY TEACUP AND SAUCER… +  / Support: 0,015 → 0,010
+- Bảng 5-15 | 22698 PINK REGENCY TEACUP AND SAUCER… +  / Confidence: 0,312 → 0,617
+- Bảng 5-15 | 22698 PINK REGENCY TEACUP AND SAUCER… +  / Lift: 12,94 → 6,80
+- Bảng 5-15 | 22698 PINK REGENCY TEACUP AND SAUCER… +  / Cận dưới lift: 12,24 → 6,38
+- Bảng 5-15 | 82486 WOOD S/3 CABINET ANT WHITE FIN… →  / Luật (vế trái → vế phải): 22147 FELTCRAFT BUTTERFLY HEARTS → 22149 FELTCRAFT 6 FLOWER FRIENDS → 82486 WOOD S/3 CABINET ANT WHITE FIN… → 82494L WOODEN FRAME ANTIQUE WHITE
+- Bảng 5-15 | 82486 WOOD S/3 CABINET ANT WHITE FIN… →  / n_AB: 423 → 475
+- Bảng 5-15 | 82486 WOOD S/3 CABINET ANT WHITE FIN… →  / Support: 0,012 → 0,013
+- Bảng 5-15 | 82486 WOOD S/3 CABINET ANT WHITE FIN… →  / Confidence: 0,412 → 0,400
+- Bảng 5-15 | 82486 WOOD S/3 CABINET ANT WHITE FIN… →  / Lift: 12,68 → 8,26
+- Bảng 5-15 | 82486 WOOD S/3 CABINET ANT WHITE FIN… →  / Cận dưới lift: 11,85 → 7,74
+- Bảng 5-15 | 22383 LUNCH BAG SUKI  DESIGN → 85099B JU / Luật (vế trái → vế phải): 22411 JUMBO SHOPPER VINTAGE RED PAIS… → 85099C JUMBO BAG BAROQUE BLACK WHITE → 22383 LUNCH BAG SUKI  DESIGN → 85099B JUMBO BAG RED RETROSPOT
+- Bảng 5-15 | 22383 LUNCH BAG SUKI  DESIGN → 85099B JU / n_AB: 472 → 536
+- Bảng 5-15 | 22383 LUNCH BAG SUKI  DESIGN → 85099B JU / Support: 0,013 → 0,015
+- Bảng 5-15 | 22383 LUNCH BAG SUKI  DESIGN → 85099B JU / Confidence: 0,281 → 0,267
+- Bảng 5-15 | 22383 LUNCH BAG SUKI  DESIGN → 85099B JU / Lift: 7,09 → 3,00
+- Bảng 5-15 | 22383 LUNCH BAG SUKI  DESIGN → 85099B JU / Cận dưới lift: 6,63 → 2,80
+- Bảng 5-18 | C1 Trung thành giá trị cao / Cùng loại: 1.065 → 1.082
+- Bảng 5-18 | C1 Trung thành giá trị cao / Khác loại: 124 → 107
+- Bảng 5-18 | C2 Có nguy cơ rời bỏ / Cùng loại: 360 → 367
+- Bảng 5-18 | C2 Có nguy cơ rời bỏ / Khác loại: 70 → 63
+- Bảng 5-18 | C3 Đang hoạt động / Cùng loại: 258 → 260
+- Bảng 5-18 | C3 Đang hoạt động / Khác loại: 36 → 34
+- Bảng 5-18 | C4 Ngủ đông / Cùng loại: 83 → 87
+- Bảng 5-18 | C4 Ngủ đông / Khác loại: 25 → 21
+- Bảng 5-19 | C1 / Luật: 21238 RED SPOTTY CUP → 20676 RED RETROSPOT BOWL → 20676 RED RETROSPOT BOWL → 21238 RED SPOTTY CUP
+- Bảng 5-19 | C1 / Confidence: 0,446 → 0,452
+- Bảng 5-19 | C1 / Lift: 20,14 → 20,13
+- Bảng 5-19 | C1 / Luật: 22138 BAKING SET 9 PIECE RETROSPOT → 22617 BAKING SET SPACEBOY DESIGN → 23199 JUMBO BAG APPLES → 23206 LUNCH BAG APPLE DESIGN
+- Bảng 5-19 | C1 / n_AB: 245 → 249
+- Bảng 5-19 | C1 / Confidence: 0,299 → 0,438
+- Bảng 5-19 | C1 / Lift: 15,31 → 13,85
+- Bảng 5-19 | C2 / Luật: 21524 DOORMAT SPOTTY HOME SWEET HOME → 48187 DOORMAT NEW ENGLAND → 21524 DOORMAT SPOTTY HOME SWEET HOME… → 48187 DOORMAT NEW ENGLAND
+- Bảng 5-19 | C3 / Luật: 23266 SET OF 3 WOODEN STOCKING DECOR… → 23264 SET OF 3 WOODEN SLEIGH DECORAT… → 23264 SET OF 3 WOODEN SLEIGH DECORAT… → 23266 SET OF 3 WOODEN STOCKING DECOR…
+- Bảng 5-19 | C3 / Confidence: 0,606 → 0,656
+- Bảng 5-19 | C4 / Luật: 21791 VINTAGE HEADS AND TAILS CARD G… → 21912 VINTAGE SNAKES & LADDERS → 21912 VINTAGE SNAKES & LADDERS → 21791 VINTAGE HEADS AND TAILS CARD G…
+- Bảng 5-19 | C4 / Confidence: 0,340 → 0,465
+- Bảng 5-19 | C4 / Luật: 22147 FELTCRAFT BUTTERFLY HEARTS → 22149 FELTCRAFT 6 FLOWER FRIENDS → 21136 PAINTED METAL PEARS ASSORTED → 84879 ASSORTED COLOUR BIRD ORNAMENT
+- Bảng 5-19 | C4 / n_AB: 30 → 51
+- Bảng 5-19 | C4 / Confidence: 0,400 → 0,739
+- Bảng 5-19 | C4 / Lift: 13,70 → 13,04
+- Bảng 5-23 | R0 Phổ biến toàn cục / Hit@3: 0,225 → 0,243
+- Bảng 5-23 | R0 Phổ biến toàn cục / Hit@5 (KTC 95%): 0,295 (0,278–0,312) → 0,321 (0,304–0,339)
+- Bảng 5-23 | R0 Phổ biến toàn cục / Hit@10: 0,411 → 0,446
+- Bảng 5-23 | R0 Phổ biến toàn cục / Precision@5: 0,078 → 0,088
+- Bảng 5-23 | R0 Phổ biến toàn cục / Chênh Hit@5 so với R2, điểm % (KTC : −11,2 (−13,3; −9,2) → −9,0 (−11,1; −7,0)
+- Bảng 5-23 | R1 Phổ biến theo cụm / Hit@3: 0,241 → 0,242
+- Bảng 5-23 | R1 Phổ biến theo cụm / Hit@10: 0,438 → 0,437
+- Bảng 5-23 | R1 Phổ biến theo cụm / Chênh Hit@5 so với R2, điểm % (KTC : −8,7 (−10,9; −6,6) → −9,1 (−11,2; −7,1)
+- Bảng 5-23 | R2 Luật toàn cục / Hit@3: 0,316 → 0,320
+- Bảng 5-23 | R2 Luật toàn cục / Hit@5 (KTC 95%): 0,407 (0,390–0,426) → 0,411 (0,393–0,430)
+- Bảng 5-23 | R2 Luật toàn cục / Hit@10: 0,534 → 0,545
+- Bảng 5-23 | R2 Luật toàn cục / Precision@5: 0,126 → 0,127
+- Bảng 5-23 | R3 Luật riêng từng cụm / Hit@3: 0,293 → 0,296
+- Bảng 5-23 | R3 Luật riêng từng cụm / Hit@5 (KTC 95%): 0,387 (0,369–0,405) → 0,394 (0,376–0,412)
+- Bảng 5-23 | R3 Luật riêng từng cụm / Hit@10: 0,503 → 0,516
+- Bảng 5-23 | R3 Luật riêng từng cụm / Precision@5: 0,118 → 0,121
+- Bảng 5-23 | R3 Luật riêng từng cụm / Chênh Hit@5 so với R2, điểm % (KTC : −2,0 (−3,5; −0,7) → −1,7 (−3,1; −0,3)
+- Bảng 5-23 | R4 Luật toàn cục + luật cụm / Hit@3: 0,309 → 0,313
+- Bảng 5-23 | R4 Luật toàn cục + luật cụm / Hit@5 (KTC 95%): 0,409 (0,392–0,427) → 0,413 (0,395–0,431)
+- Bảng 5-23 | R4 Luật toàn cục + luật cụm / Hit@10: 0,533 → 0,543
+- Bảng 5-23 | R4 Luật toàn cục + luật cụm / Precision@5: 0,128 → 0,129
+- Bảng 5-23 | R4 Luật toàn cục + luật cụm / Chênh Hit@5 so với R2, điểm % (KTC : +0,2 (−0,7; +1,1) → +0,15 (−0,74; +1,07)
+- Bảng 5-23 | R5 Luật toàn cục + dự phòng theo cụm / Hit@5 (KTC 95%): 0,412 (0,394–0,430) → 0,412 (0,394–0,431)
+- Bảng 5-23 | R5 Luật toàn cục + dự phòng theo cụm / Chênh Hit@5 so với R2, điểm % (KTC : +0,4 (−0,04; +0,9) → +0,07 (−0,33; +0,52)
+- Bảng 5-23 | R6 Như R5, chỉ luật khác loại / Hit@3: 0,261 → 0,252
+- Bảng 5-23 | R6 Như R5, chỉ luật khác loại / Hit@5 (KTC 95%): 0,356 (0,336–0,374) → 0,349 (0,330–0,367)
+- Bảng 5-23 | R6 Như R5, chỉ luật khác loại / Hit@10: 0,481 → 0,477
+- Bảng 5-23 | R6 Như R5, chỉ luật khác loại / Precision@5: 0,100 → 0,097
+- Bảng 5-23 | R6 Như R5, chỉ luật khác loại / Chênh Hit@5 so với R2, điểm % (KTC : −5,2 (−7,2; −3,3) → −6,2 (−8,4; −4,3)
+- Bảng 5-23 | R6 Như R5, chỉ luật khác loại / % khách có gợi ý từ luật: 85,9 → 84,8
+- Bảng 5-24 | C1 / R0: 0,321 → 0,348
+- Bảng 5-24 | C1 / R2: 0,491 → 0,493
+- Bảng 5-24 | C1 / R6: 0,431 → 0,423
+- Bảng 5-24 | C2 / R0: 0,305 → 0,329
+- Bảng 5-24 | C2 / R1: 0,328 → 0,326
+- Bảng 5-24 | C2 / R3: 0,392 → 0,394
+- Bảng 5-24 | C2 / R4: 0,407 → 0,408
+- Bảng 5-24 | C2 / R6: 0,351 → 0,341
+- Bảng 5-24 | C3 / R0: 0,272 → 0,305
+- Bảng 5-24 | C3 / R2: 0,392 → 0,403
+- Bảng 5-24 | C3 / R3: 0,363 → 0,380
+- Bảng 5-24 | C3 / R4: 0,391 → 0,400
+- Bảng 5-24 | C3 / R5: 0,401 → 0,403
+- Bảng 5-24 | C4 / R0: 0,272 → 0,294
+- Bảng 5-24 | C4 / R2: 0,326 → 0,333
+- Bảng 5-24 | C4 / R3: 0,281 → 0,296
+- Bảng 5-24 | C4 / R4: 0,328 → 0,334
+- Bảng 5-24 | C4 / R6: 0,306 → 0,297
+- Bảng 5-25 | R0 Phổ biến toàn cục / Hit@3: 0,225 → 0,243
+- Bảng 5-25 | R0 Phổ biến toàn cục / Hit@5: 0,295 → 0,321
+- Bảng 5-25 | R0 Phổ biến toàn cục / Hit@10: 0,411 → 0,446
+- Bảng 5-25 | R0 Phổ biến toàn cục / Precision@5: 0,078 → 0,088
+- Bảng 5-25 | R0 Phổ biến toàn cục / Chênh Hit@5 so với R2 (điểm %): −7,6 → −5,4
+- Bảng 5-25 | R1 Phổ biến theo cụm / Hit@3: 0,241 → 0,242
+- Bảng 5-25 | R1 Phổ biến theo cụm / Hit@10: 0,438 → 0,437
+- Bảng 5-25 | R1 Phổ biến theo cụm / Chênh Hit@5 so với R2 (điểm %): −5,0 → −5,4
+- Bảng 5-25 | R2 Luật toàn cục / Hit@3: 0,267 → 0,271
+- Bảng 5-25 | R2 Luật toàn cục / Hit@5: 0,371 → 0,375
+- Bảng 5-25 | R2 Luật toàn cục / Hit@10: 0,518 → 0,529
+- Bảng 5-25 | R2 Luật toàn cục / Precision@5: 0,109 → 0,110
+- Bảng 5-25 | R3 Luật riêng từng cụm / Hit@3: 0,260 → 0,262
+- Bảng 5-25 | R3 Luật riêng từng cụm / Hit@5: 0,348 → 0,355
+- Bảng 5-25 | R3 Luật riêng từng cụm / Hit@10: 0,485 → 0,498
+- Bảng 5-25 | R3 Luật riêng từng cụm / Precision@5: 0,102 → 0,105
+- Bảng 5-25 | R3 Luật riêng từng cụm / Chênh Hit@5 so với R2 (điểm %): −2,3 → −2,0
+- Bảng 5-25 | R4 Luật toàn cục + luật cụm / Hit@3: 0,268 → 0,272
+- Bảng 5-25 | R4 Luật toàn cục + luật cụm / Hit@5: 0,366 → 0,370
+- Bảng 5-25 | R4 Luật toàn cục + luật cụm / Hit@10: 0,511 → 0,521
+- Bảng 5-25 | R4 Luật toàn cục + luật cụm / Precision@5: 0,109 → 0,110
+- Bảng 5-25 | R4 Luật toàn cục + luật cụm / Chênh Hit@5 so với R2 (điểm %): −0,5 → −0,52
+- Bảng 5-25 | R5 Luật toàn cục + dự phòng theo cụm / Hit@5: 0,375 → 0,376
+- Bảng 5-25 | R5 Luật toàn cục + dự phòng theo cụm / Hit@10: 0,525 → 0,526
+- Bảng 5-25 | R5 Luật toàn cục + dự phòng theo cụm / Chênh Hit@5 so với R2 (điểm %): +0,4 → +0,07
+- Bảng 5-25 | R6 Như R5, chỉ luật khác loại / Hit@3: 0,244 → 0,240
+- Bảng 5-25 | R6 Như R5, chỉ luật khác loại / Hit@5: 0,348 → 0,345
+- Bảng 5-25 | R6 Như R5, chỉ luật khác loại / Hit@10: 0,480 → 0,477
+- Bảng 5-25 | R6 Như R5, chỉ luật khác loại / Precision@5: 0,095 → 0,094
+- Bảng 5-25 | R6 Như R5, chỉ luật khác loại / Chênh Hit@5 so với R2 (điểm %): −2,3 → −3,0
+- Bảng 5-26 | Số khách thuộc tệp mục tiêu của top 10 l / C1 Trung thành giá trị cao: 727 → 769
+- Bảng 5-26 | Số khách thuộc tệp mục tiêu của top 10 l / C2 Có nguy cơ rời bỏ: 826 → 791
+- Bảng 5-26 | Số khách thuộc tệp mục tiêu của top 10 l / C3 Đang hoạt động, giá trị trung bì: 576 → 578
+- Bảng 5-26 | Số khách thuộc tệp mục tiêu của top 10 l / C4 Ngủ đông: 546 → 552
+- Bảng 5-26 | % cụm được top 10 luật phủ / C1 Trung thành giá trị cao: 65,5 → 69,3
+- Bảng 5-26 | % cụm được top 10 luật phủ / C2 Có nguy cơ rời bỏ: 56,2 → 53,8
+- Bảng 5-26 | % cụm được top 10 luật phủ / C3 Đang hoạt động, giá trị trung bì: 47,3 → 47,5
+- Bảng 5-26 | % cụm được top 10 luật phủ / C4 Ngủ đông: 26,6 → 26,9
+- Bảng 5-27 | C1 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22617 BAKING SET SPACEBOY… → 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CERAMIC 11 P…
+- Bảng 5-27 | C1 / n_AB: 544 → 466
+- Bảng 5-27 | C1 / Confidence: 0,312 → 0,268
+- Bảng 5-27 | C1 / Lift: 12,94 → 5,33
+- Bảng 5-27 | C1 / Tệp khách mục tiêu: 213 → 175
+- Bảng 5-27 | C1 / % cụm: 19,2 → 15,8
+- Bảng 5-27 | C1 / Ái lực cụm: 1,92 → 1,91
+- Bảng 5-27 | C1 / Chỉ số cơ hội: 66,6 → 46,8
+- Bảng 5-27 | C1 / Luật (vế trái → vế phải): 22411 JUMBO SHOPPER VINTAGE RED PAIS… → 21931 JUMBO STORAGE BAG… → 21212 PACK OF 72 RETROSPOT CAKE CASE… → 21080 SET/20 RED RETROSPOT PAPER NAP…
+- Bảng 5-27 | C1 / n_AB: 554 → 520
+- Bảng 5-27 | C1 / Confidence: 0,330 → 0,207
+- Bảng 5-27 | C1 / Lift: 7,04 → 4,54
+- Bảng 5-27 | C1 / Tệp khách mục tiêu: 147 → 225
+- Bảng 5-27 | C1 / % cụm: 13,2 → 20,3
+- Bảng 5-27 | C1 / Ái lực cụm: 2,59 → 2,42
+- Bảng 5-27 | C1 / Chỉ số cơ hội: 48,5 → 46,7
+- Bảng 5-27 | C1 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CE… → 82494L WOODEN FRAME ANTIQUE WHITE → 82486 WOOD S/3 CABINET ANT WHITE FIN…
+- Bảng 5-27 | C1 / n_AB: 466 → 475
+- Bảng 5-27 | C1 / Lift: 5,33 → 8,26
+- Bảng 5-27 | C1 / Tệp khách mục tiêu: 175 → 162
+- Bảng 5-27 | C1 / % cụm: 15,8 → 14,6
+- Bảng 5-27 | C1 / Ái lực cụm: 1,91 → 2,52
+- Bảng 5-27 | C1 / Chỉ số cơ hội: 46,8 → 43,4
+- Bảng 5-27 | C1 / Luật (vế trái → vế phải): 21212 PACK OF 72 RETROSPOT CAKE CASE… → 21080 SET/20 RED RETROSP… → 82494L WOODEN FRAME ANTIQUE WHITE → 82483 WOOD 2 DRAWER CABINET WHITE FI…
+- Bảng 5-27 | C1 / n_AB: 520 → 460
+- Bảng 5-27 | C1 / Confidence: 0,207 → 0,260
+- Bảng 5-27 | C1 / Lift: 4,54 → 9,03
+- Bảng 5-27 | C1 / Tệp khách mục tiêu: 225 → 160
+- Bảng 5-27 | C1 / % cụm: 20,3 → 14,4
+- Bảng 5-27 | C1 / Ái lực cụm: 2,42 → 2,59
+- Bảng 5-27 | C1 / Chỉ số cơ hội: 46,7 → 41,5
+- Bảng 5-27 | C1 / Luật (vế trái → vế phải): 82494L WOODEN FRAME ANTIQUE WHITE → 82486 WOOD S/3 CABINET ANT… → 21790 VINTAGE SNAP CARDS → 21791 VINTAGE HEADS AND TAILS CARD G…
+- Bảng 5-27 | C1 / n_AB: 475 → 574
+- Bảng 5-27 | C1 / Confidence: 0,268 → 0,388
+- Bảng 5-27 | C1 / Lift: 8,26 → 13,51
+- Bảng 5-27 | C1 / Tệp khách mục tiêu: 162 → 102
+- Bảng 5-27 | C1 / % cụm: 14,6 → 9,2
+- Bảng 5-27 | C1 / Ái lực cụm: 2,52 → 2,32
+- Bảng 5-27 | C1 / Chỉ số cơ hội: 43,4 → 39,6
+- Bảng 5-27 | C2 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22617 BAKING SET SPACEBOY… → 21790 VINTAGE SNAP CARDS → 21791 VINTAGE HEADS AND TAILS CARD G…
+- Bảng 5-27 | C2 / n_AB: 544 → 574
+- Bảng 5-27 | C2 / Confidence: 0,312 → 0,388
+- Bảng 5-27 | C2 / Lift: 12,94 → 13,51
+- Bảng 5-27 | C2 / Tệp khách mục tiêu: 186 → 118
+- Bảng 5-27 | C2 / % cụm: 12,7 → 8,0
+- Bảng 5-27 | C2 / Ái lực cụm: 1,17 → 0,95
+- Bảng 5-27 | C2 / Chỉ số cơ hội: 58,1 → 45,8
+- Bảng 5-27 | C2 / Luật (vế trái → vế phải): 21790 VINTAGE SNAP CARDS → 21791 VINTAGE HEADS AND TAILS CARD G… → 21212 PACK OF 72 RETROSPOT CAKE CASE… → 21080 SET/20 RED RETROSPOT PAPER NAP…
+- Bảng 5-27 | C2 / n_AB: 574 → 520
+- Bảng 5-27 | C2 / Confidence: 0,388 → 0,207
+- Bảng 5-27 | C2 / Lift: 13,51 → 4,54
+- Bảng 5-27 | C2 / Tệp khách mục tiêu: 118 → 219
+- Bảng 5-27 | C2 / % cụm: 8,0 → 14,9
+- Bảng 5-27 | C2 / Ái lực cụm: 0,95 → 1,24
+- Bảng 5-27 | C2 / Chỉ số cơ hội: 45,8 → 45,4
+- Bảng 5-27 | C2 / Luật (vế trái → vế phải): 21212 PACK OF 72 RETROSPOT CAKE CASE… → 21080 SET/20 RED RETROSP… → 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CERAMIC 11 P…
+- Bảng 5-27 | C2 / n_AB: 520 → 466
+- Bảng 5-27 | C2 / Confidence: 0,207 → 0,268
+- Bảng 5-27 | C2 / Lift: 4,54 → 5,33
+- Bảng 5-27 | C2 / Tệp khách mục tiêu: 219 → 169
+- Bảng 5-27 | C2 / % cụm: 14,9 → 11,5
+- Bảng 5-27 | C2 / Ái lực cụm: 1,24 → 1,20
+- Bảng 5-27 | C2 / Chỉ số cơ hội: 45,4 → 45,2
+- Bảng 5-27 | C2 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CE… → 21080 SET/20 RED RETROSPOT PAPER NAP… → 21212 PACK OF 72 RETROSPOT CAKE CASE…
+- Bảng 5-27 | C2 / n_AB: 466 → 520
+- Bảng 5-27 | C2 / Confidence: 0,268 → 0,311
+- Bảng 5-27 | C2 / Lift: 5,33 → 4,54
+- Bảng 5-27 | C2 / Tệp khách mục tiêu: 169 → 121
+- Bảng 5-27 | C2 / % cụm: 11,5 → 8,2
+- Bảng 5-27 | C2 / Ái lực cụm: 1,20 → 1,24
+- Bảng 5-27 | C2 / Chỉ số cơ hội: 45,2 → 37,7
+- Bảng 5-27 | C2 / Luật (vế trái → vế phải): 22149 FELTCRAFT 6 FLOWER FRIENDS → 22147 FELTCRAFT BUTTERFLY HE… → 22469 HEART OF WICKER SMALL → 85123A WHITE HANGING HEART T-LIGHT HO…
+- Bảng 5-27 | C2 / n_AB: 423 → 572
+- Bảng 5-27 | C2 / Confidence: 0,356 → 0,322
+- Bảng 5-27 | C2 / Lift: 12,68 → 2,40
+- Bảng 5-27 | C2 / Tệp khách mục tiêu: 127 → 114
+- Bảng 5-27 | C2 / % cụm: 8,6 → 7,8
+- Bảng 5-27 | C2 / Ái lực cụm: 1,27 → 1,30
+- Bảng 5-27 | C2 / Chỉ số cơ hội: 45,2 → 36,7
+- Bảng 5-27 | C3 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22617 BAKING SET SPACEBOY… → 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CERAMIC 11 P…
+- Bảng 5-27 | C3 / n_AB: 544 → 466
+- Bảng 5-27 | C3 / Confidence: 0,312 → 0,268
+- Bảng 5-27 | C3 / Lift: 12,94 → 5,33
+- Bảng 5-27 | C3 / Tệp khách mục tiêu: 138 → 151
+- Bảng 5-27 | C3 / % cụm: 11,3 → 12,4
+- Bảng 5-27 | C3 / Ái lực cụm: 0,96 → 0,85
+- Bảng 5-27 | C3 / Chỉ số cơ hội: 43,1 → 40,4
+- Bảng 5-27 | C3 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CE… → 21790 VINTAGE SNAP CARDS → 21791 VINTAGE HEADS AND TAILS CARD G…
+- Bảng 5-27 | C3 / n_AB: 466 → 574
+- Bảng 5-27 | C3 / Confidence: 0,268 → 0,388
+- Bảng 5-27 | C3 / Lift: 5,33 → 13,51
+- Bảng 5-27 | C3 / Tệp khách mục tiêu: 151 → 83
+- Bảng 5-27 | C3 / % cụm: 12,4 → 6,8
+- Bảng 5-27 | C3 / Ái lực cụm: 0,85 → 0,86
+- Bảng 5-27 | C3 / Chỉ số cơ hội: 40,4 → 32,2
+- Bảng 5-27 | C3 / Luật (vế trái → vế phải): 21790 VINTAGE SNAP CARDS → 21791 VINTAGE HEADS AND TAILS CARD G… → 22469 HEART OF WICKER SMALL → 85123A WHITE HANGING HEART T-LIGHT HO…
+- Bảng 5-27 | C3 / n_AB: 574 → 572
+- Bảng 5-27 | C3 / Confidence: 0,388 → 0,322
+- Bảng 5-27 | C3 / Lift: 13,51 → 2,40
+- Bảng 5-27 | C3 / Tệp khách mục tiêu: 83 → 100
+- Bảng 5-27 | C3 / % cụm: 6,8 → 8,2
+- Bảng 5-27 | C3 / Ái lực cụm: 0,86 → 0,65
+- Bảng 5-27 | C3 / Luật (vế trái → vế phải): 22469 HEART OF WICKER SMALL → 85123A WHITE HANGING HEART T-LIGHT… → 22457 NATURAL SLATE HEART CHALKBOARD… → 85123A WHITE HANGING HEART T-LIGHT HO…
+- Bảng 5-27 | C3 / n_AB: 572 → 483
+- Bảng 5-27 | C3 / Confidence: 0,322 → 0,295
+- Bảng 5-27 | C3 / Lift: 2,40 → 2,20
+- Bảng 5-27 | C3 / Tệp khách mục tiêu: 100 → 105
+- Bảng 5-27 | C3 / % cụm: 8,2 → 8,6
+- Bảng 5-27 | C3 / Chỉ số cơ hội: 32,2 → 31,0
+- Bảng 5-27 | C3 / Luật (vế trái → vế phải): 22457 NATURAL SLATE HEART CHALKBOARD → 85123A WHITE HANGING HEART T-LIGHT… → 22470 HEART OF WICKER LARGE → 85123A WHITE HANGING HEART T-LIGHT HO…
+- Bảng 5-27 | C3 / n_AB: 483 → 651
+- Bảng 5-27 | C3 / Confidence: 0,295 → 0,373
+- Bảng 5-27 | C3 / Lift: 2,21 → 2,79
+- Bảng 5-27 | C3 / Tệp khách mục tiêu: 105 → 78
+- Bảng 5-27 | C3 / % cụm: 8,6 → 6,4
+- Bảng 5-27 | C3 / Chỉ số cơ hội: 31,0 → 29,1
+- Bảng 5-27 | C4 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22617 BAKING SET SPACEBOY… → 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CERAMIC 11 P…
+- Bảng 5-27 | C4 / n_AB: 544 → 466
+- Bảng 5-27 | C4 / Confidence: 0,312 → 0,268
+- Bảng 5-27 | C4 / Lift: 12,94 → 5,33
+- Bảng 5-27 | C4 / Tệp khách mục tiêu: 132 → 144
+- Bảng 5-27 | C4 / % cụm: 6,4 → 7,0
+- Bảng 5-27 | C4 / Ái lực cụm: 0,40 → 0,45
+- Bảng 5-27 | C4 / Chỉ số cơ hội: 41,2 → 38,5
+- Bảng 5-27 | C4 / Luật (vế trái → vế phải): 22138 BAKING SET 9 PIECE RETROSPOT → 22139 RETROSPOT TEA SET CE… → 22139 RETROSPOT TEA SET CERAMIC 11 P… → 22138 BAKING SET 9 PIECE RETROSPOT
+- Bảng 5-27 | C4 / Confidence: 0,268 → 0,254
+- Bảng 5-27 | C4 / Tệp khách mục tiêu: 144 → 101
+- Bảng 5-27 | C4 / % cụm: 7,0 → 4,9
+- Bảng 5-27 | C4 / Ái lực cụm: 0,46 → 0,48
+- Bảng 5-27 | C4 / Chỉ số cơ hội: 38,5 → 25,6
+- Bảng 5-27 | C4 / Luật (vế trái → vế phải): 22139 RETROSPOT TEA SET CERAMIC 11 P… → 22138 BAKING SET 9 PIECE… → 21755 LOVE BUILDING BLOCK WORD → 85123A WHITE HANGING HEART T-LIGHT HO…
+- Bảng 5-27 | C4 / n_AB: 466 → 543
+- Bảng 5-27 | C4 / Confidence: 0,254 → 0,366
+- Bảng 5-27 | C4 / Lift: 5,33 → 2,73
+- Bảng 5-27 | C4 / Tệp khách mục tiêu: 101 → 65
+- Bảng 5-27 | C4 / % cụm: 4,9 → 3,2
+- Bảng 5-27 | C4 / Ái lực cụm: 0,48 → 0,56
+- Bảng 5-27 | C4 / Chỉ số cơ hội: 25,6 → 23,8
+- Bảng 5-27 | C4 / Luật (vế trái → vế phải): 21755 LOVE BUILDING BLOCK WORD → 85123A WHITE HANGING HEART T-LIGHT… → 22470 HEART OF WICKER LARGE → 85123A WHITE HANGING HEART T-LIGHT HO…
+- Bảng 5-27 | C4 / n_AB: 543 → 651
+- Bảng 5-27 | C4 / Confidence: 0,366 → 0,373
+- Bảng 5-27 | C4 / Lift: 2,73 → 2,79
+- Bảng 5-27 | C4 / Tệp khách mục tiêu: 65 → 62
+- Bảng 5-27 | C4 / % cụm: 3,2 → 3,0
+- Bảng 5-27 | C4 / Chỉ số cơ hội: 23,8 → 23,2
+- Bảng 5-27 | C4 / Luật (vế trái → vế phải): 22470 HEART OF WICKER LARGE → 85123A WHITE HANGING HEART T-LIGHT… → 21754 HOME BUILDING BLOCK WORD → 85123A WHITE HANGING HEART T-LIGHT HO…
+- Bảng 5-27 | C4 / n_AB: 651 → 590
+- Bảng 5-27 | C4 / Confidence: 0,373 → 0,322
+- Bảng 5-27 | C4 / Lift: 2,79 → 2,41
+- Bảng 5-27 | C4 / Tệp khách mục tiêu: 62 → 70
+- Bảng 5-27 | C4 / % cụm: 3,0 → 3,4
+- Bảng 5-27 | C4 / Chỉ số cơ hội: 23,2 → 22,6
+- Bảng 5-28 | Cùng loại (biến thể màu/mẫu) / Số gợi ý: 20.098 → 20.777
+- Bảng 5-28 | Cùng loại (biến thể màu/mẫu) / Tỷ lệ: 68,7% → 71,0%
+- Bảng 5-28 | Khác loại (bán chéo sang nhóm hàng khác) / Số gợi ý: 2.358 → 1.679
+- Bảng 5-28 | Khác loại (bán chéo sang nhóm hàng khác) / Tỷ lệ: 8,1% → 5,7%
+### Đoạn văn (chỉ liệt kê số bị bỏ / số mới)
+- Kết quả chọn mô hình [694]: – → (chỉ sửa câu chữ)
+- Kết quả chọn mô hình [696]: – → (chỉ sửa câu chữ)
+- Hồ sơ bốn cụm [725]: – → (chỉ sửa câu chữ)
+- Hồ sơ bốn cụm [sau Bảng 5-6]: THÊM/THAY — Thêm chú thích định nghĩa Hàng trả / Monetary
+- Hạn chế của phân cụm [sau đoạn 780]: THÊM/THAY — Số cụm k và bộ biến được chọn có sử dụng dữ liệu sau mốc 01/12/2010 (η² trên doanh thu 12 
+- Độ ổn định và hạn chế của phân cụm [780]: – → (chỉ sửa câu chữ)
+- Quy mô và cấu trúc luật [785]: – → (chỉ sửa câu chữ)
+- Quy mô và cấu trúc luật [786]: 635, 91,1% → 650, 93,3%
+- Quy mô và cấu trúc luật [787]: 62, 8,9% → 47, 6,7%
+- Quy mô và cấu trúc luật [791]: 540, 143, 62, 12 → 512, 127, 47, 8
+- Quy mô và cấu trúc luật [792]: 62, 143 → 47, 127
+- Quy mô và cấu trúc luật [796]: 3, 2, 2,8 → 0,856, 2,307
+- Các luật khác loại nổi bật [798]: 62 → 47
+- Các luật khác loại nổi bật [801]: 12, 14 → 13,51
+- Các luật khác loại nổi bật [802]: 2,8, 590, 5 → 2,4, 543, 6
+- Các luật khác loại nổi bật [807]: 62 → 44, 4.2.5, 47
+- Độ bền của luật [814]: – → (chỉ sửa câu chữ)
+- Độ bền của luật [sau đoạn 818]: THÊM/THAY — Độ nhạy với hóa đơn thiếu mã khách hàng. Đề tài khai thác lại luật toàn cục khi gồm cả 2.9
+- Luật theo cụm [823]: 77%, 90% → 81%, 91%
+- Luật theo cụm [828]: – → (chỉ sửa câu chữ)
+- Luật khác loại đặc trưng cụm [845]: – → (chỉ sửa câu chữ)
+- Kết quả backtest [852]: – → (chỉ sửa câu chữ)
+- Kết quả backtest [856]: 0,371, 0,407, +0,4 → 0,375, 0,411, 4, 0,413, 0,411, 0,375, 4, 0,370, 0, 3, 6, 3, 6, 4,55, +2,44, +6,54, 1,04, −0,96, +3,07, 6, −6,32, −3,07, +0,07, 1, 0
+- Phân cụm giúp ở đâu và không giúp ở đâu [858]: 0,295, 0,407, 11,2, +9,2, +13,3 → 0,321, 0,411, 9,0, +7,0, +11,1, +3,9, 4, +14,5, 1
+- Phân cụm giúp ở đâu và không giúp ở đâu [859]: 0,295, +2,6, +3,9, +3,9, 4.3.2, +2,6 → −0,07, −1,29, +1,11, 2, 3, 4, −0,2, −1,0, 2,28, 5.4.6
+- Phân cụm giúp ở đâu và không giúp ở đâu [860]: +0,4, −0,04, +0,92, 0,9 → 0,07, −0,33, +0,52, 0,2
+- Phân cụm giúp ở đâu và không giúp ở đâu [861]: 2,0, −3,5, −0,7, 0,281, 0,326, +0,2, −0,7, +1,1 → 1,7, −3,1, −0,3, 0,493, 0,296, 0,333, +0,15, −0,74, +1,07
+- Phân cụm giúp ở đâu và không giúp ở đâu [862]: 0,356, 5,6, 6,1, +4,2, +8,0 → 0,349, 6,32, −8,32, −4,55, 2,8, +1,1, +4,5
+- Phân cụm giúp ở đâu và không giúp ở đâu [863]: – → 6, 114
+- Kiến trúc kết hợp được bằng chứng ủng hộ [868]: – → (chỉ sửa câu chữ)
+- Tệp khách mục tiêu theo cụm [883]: 65,5%, 727, 56,2%, 826, 47,3%, 576, 26,6%, 546 → 69,3%, 769, 53,8%, 791, 47,5%, 578, 26,9%, 552
+- Tệp khách mục tiêu theo cụm [885]: – → 1, 3, 4, 2
+- Tệp khách mục tiêu theo cụm [886]: 213, 186, 138, 132, 19,2%, 12,7%, 11,3%, 6,4%, 1,92, 1,17, 0,96, 0,40, 66,6, 41,2 → 9, 175, 169, 151, 144, 1, 15,8%, 11,5%, 12,4%, 7,0%, 1,91, 1,20, 0,85, 0,46, 46,8, 38,5
+- Tệp khách mục tiêu theo cụm [888]: 9 → (chỉ sửa câu chữ)
+- Danh sách gợi ý theo khách hàng [895]: 70%, 91% → 71%, 93,3%
+- Mục mới 5.4.6 [trước 5.5]: THÊM/THAY — Thêm mục "Kiểm tra độ bền theo mốc cắt khác", Bảng 5-30 và 3 đoạn nhận định
+- 5.2–5.4 [Hình 5-9…5-15]: THÊM/THAY — thay bằng hình từ RESULTS_C0/C1
+- Chương 4 (phụ lục fragment) [583]: – → (chỉ sửa câu chữ)
+- Chương 4 (phụ lục fragment) [612]: 62 → 47
+- Chương 4 (phụ lục fragment) [627]: THÊM/THAY — Để giảm sai sót của heuristic, đề tài dùng thêm bảng ghi đè gồm 44 cặp sản phẩm, gán nhãn 
+- Chương 4 (phụ lục fragment) [660]: 0, 1 → 2, 6
+- Chương 4 (phụ lục fragment) [669]: – → (chỉ sửa câu chữ)
+- Chương 4 (phụ lục fragment) [674]: 62 → 47
+
+## Sửa môi trường hoặc code
+- Không sửa notebook. Script dựng fragment: build_ch5.py (trong /home/claude/work).
+
+## Cần người dùng làm gì tiếp
+- [CẦN XÁC MINH] Chú thích Hàng trả/Monetary: định nghĩa theo CORE; cách tổng hợp theo cụm (tỷ số tổng hay trung vị) chưa kiểm trong notebook.
+- [CẦN XÁC MINH] Bảng ghi đè 44 cặp đã được bạn tự rà soát hay chưa (văn bản chỉ ghi "dùng bảng ghi đè").
+- Đọc lại các nhận xét diễn giải mới (5.2–5.4).
+
+## Đầu vào mà task sau cần (E1, D2)
+- Ch5_fragment.docx thay toàn bộ Chương 5 của khung. Cuối file có phần "[E1] SỬA KÈM Ở CHƯƠNG 4" (6 đoạn: 4.1.2, 4.2.3, 4.2.5, 4.3.2, 4.3.4 ×2): ghép rồi xóa.
+- E1: cập nhật field (Ctrl+A, F9); Bảng 5-30 dùng SEQ; bảng hẹp bị bóp cột (5-23, 5-27) chưa chỉnh.
+- D2: kết luận mới: R1≈R0, R5≈R2 ở mốc chính; mốc phụ R5−R2 +0,52 (0,10; 0,99), R1−R0 +2,28.

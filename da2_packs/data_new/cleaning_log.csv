@@ -1,0 +1,12 @@
+﻿step,rows_after,rows_removed
+Dữ liệu gốc (ghép 2 sheet),1067371,0
+Loại phần chồng lấn (giữ bản ở sheet 2009-2010),1044848,22523
+Loại hóa đơn thiếu Customer ID,809561,235287
+Loại dòng trùng hoàn toàn,797885,11676
+Loại hóa đơn hủy (C...),779495,18390
+Loại Quantity <= 0,779495,0
+Loại Price <= 0,779425,70
+Loại mã không phải sản phẩm,776500,2925
+Sau chuẩn hóa kiểu dữ liệu,776500,0
+Loại dòng đơn giá nhập sai,776498,2
+Loại hóa đơn bị hủy toàn bộ (giá trị lớn),776325,173

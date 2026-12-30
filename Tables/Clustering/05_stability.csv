@@ -1,0 +1,8 @@
+﻿,ARI
+(a) 30 seed: ARI trung bình,0.9728279281458806
+(a) ARI nhỏ nhất,0.921553137592989
+(b) bootstrap 80%: ARI trung bình,0.9514696761071271
+(b) ARI nhỏ nhất,0.9026056161500997
+(c) StandardScaler vs RobustScaler,0.8379129589259193
+(d) loại top 1% Monetary (trên phần còn lại),0.8535292210125476
+(e) K-Means vs Ward,0.5060788806717814
