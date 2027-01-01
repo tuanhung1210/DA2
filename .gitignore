@@ -18,3 +18,6 @@ dashboard.pbix
 ~$*.xlsx
 Thumbs.db
 .DS_Store
+
+# Working packs (local only)
+da2_packs/
